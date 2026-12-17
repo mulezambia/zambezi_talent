@@ -5,7 +5,7 @@ export type ScoutTrialInvite = {
   id: number;
   scoutEmail: string;
   scoutName: string;
-  talentEmail: string;
+  talentEmail?: string;
   talentName: string;
   trialDate: string;
   trialTime: string;

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -22,6 +23,7 @@ public class AuthController : ControllerBase
         _config = config;
     }
 
+    [AllowAnonymous]
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
@@ -97,6 +99,7 @@ public class AuthController : ControllerBase
         });
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginDto dto)
     {
@@ -143,6 +146,17 @@ public class AuthController : ControllerBase
             );
         }
 
+        var jwtIssuer = _config["Jwt:Issuer"];
+        var jwtAudience = _config["Jwt:Audience"];
+
+        if (string.IsNullOrWhiteSpace(jwtIssuer) ||
+            string.IsNullOrWhiteSpace(jwtAudience))
+        {
+            throw new InvalidOperationException(
+                "JWT issuer or audience is not configured."
+            );
+        }
+
         var key = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(jwtKey)
         );
@@ -160,8 +174,12 @@ public class AuthController : ControllerBase
         };
 
         var token = new JwtSecurityToken(
+            issuer: jwtIssuer,
+            audience: jwtAudience,
             claims: claims,
-            expires: DateTime.UtcNow.AddDays(7),
+            expires: DateTime.UtcNow.AddMinutes(
+    _config.GetValue<int>("Jwt:ExpireMinutes", 1440)
+    ),
             signingCredentials: creds
         );
 

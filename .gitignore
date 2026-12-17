@@ -1,0 +1,49 @@
+# .NET build outputs
+**/bin/
+**/obj/
+
+# Local databases and backups
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+
+# .NET user-specific files
+*.user
+*.suo
+
+# Node dependencies and builds
+**/node_modules/
+**/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local database backup files
+*.db.*
+
+# Local testing utilities
+/Program.cs
+/ExpiredTokenUtility/
+/PasswordResetUtility/
+
+# Local source backup
+/frontend/App-source.txt
+
+# Accidental temporary files
+/ersuserzambezi_talent
+/t *

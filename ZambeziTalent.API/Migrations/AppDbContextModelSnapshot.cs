@@ -15,7 +15,7 @@ namespace ZambeziTalent.API.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("ContactRequest", b =>
                 {
@@ -49,6 +49,9 @@ namespace ZambeziTalent.API.Migrations
                     b.Property<string>("TalentEmail")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("TalentId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("TalentName")
                         .IsRequired()
@@ -122,6 +125,9 @@ namespace ZambeziTalent.API.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("TalentId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("TalentName")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -145,6 +151,9 @@ namespace ZambeziTalent.API.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("Age")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Bio")
                         .HasColumnType("TEXT");
 
@@ -157,6 +166,9 @@ namespace ZambeziTalent.API.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Height")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsVerified")
@@ -182,6 +194,41 @@ namespace ZambeziTalent.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("ZambeziTalent.API.Models.Video", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Bytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("DurationSeconds")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SecureUrl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TalentId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Videos");
                 });
 #pragma warning restore 612, 618
         }

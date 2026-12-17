@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ZAMBEZI TALENT</string>
+    <string name="title_activity_main">ZAMBEZI TALENT</string>
+    <string name="package_name">com.zambezi.talent</string>
+    <string name="custom_url_scheme">com.zambezi.talent</string>
+</resources>
