@@ -121,7 +121,8 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
                 "http://localhost:5173",
-                "https://localhost"
+                "https://localhost",
+                "https://zambezi-talent-web.onrender.com"
             )
             .AllowAnyMethod()
             .AllowAnyHeader();
