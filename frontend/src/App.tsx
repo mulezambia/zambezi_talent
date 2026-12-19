@@ -1409,29 +1409,233 @@ const toggleVerify = async (id: string, isVerified: boolean) => {
       <div className="app-header"><h1>Zambezi <span>Talent</span> <span className="ball">⚽</span></h1><button className="btn btn-logout" onClick={handleLogout}>Logout</button></div>
 
       {user.role === 'Admin' && (
-        <div style={{background:'#FFF8E7', padding:16, borderRadius:16, marginBottom:16, boxShadow:'0 4px 12px rgba(0,0,0,0.08)', border:'1px solid #FDE68A'}}>
-          <h2 style={{margin:'0 0 4px'}}>👑 Admin Dashboard</h2>
-          <p style={{margin:'0 0 12px', color:'#666', fontSize:13}}>Verify scouts so talents can trust them. Unverified scouts show ⚠️ warning.</p>
-          <div style={{display:'flex', gap:10, marginBottom:12}}>
-            <div style={{flex:1, background:'#eff6ff', padding:12, borderRadius:10, textAlign:'center'}}><b style={{fontSize:20}}>{allUsers.filter(u=>u.role==='Scout').length}</b><div style={{fontSize:12}}>Scouts</div></div>
-            <div style={{flex:1, background:'#f0fdf4', padding:12, borderRadius:10, textAlign:'center'}}><b style={{fontSize:20}}>{allUsers.filter(u=>u.role==='Talent').length}</b><div style={{fontSize:12}}>Talents</div></div>
-            <div style={{flex:1, background:'#fef3c7', padding:12, borderRadius:10, textAlign:'center'}}><b style={{fontSize:20}}>{allUsers.filter(u=>u.role==='Scout' && u.isVerified).length}</b><div style={{fontSize:12}}>Verified</div></div>
-          </div>
-          <h3 style={{margin:'12px 0 8px'}}>🔎 Scouts — Verify / Unverify</h3>
-          {allUsers.filter(u=>u.role==='Scout').length === 0 && <p style={{color:'#999', fontSize:13}}>No scouts yet.</p>}
-          {allUsers.filter(u=>u.role==='Scout').map(s => (
-            <div key={s.id} style={{display:'flex', justifyContent:'space-between', alignItems:'center', border:'1px solid #FDE68A', borderRadius:12, padding:12, marginBottom:8, background:'white'}}>
-              <div><b>{s.fullName} {s.isVerified ? <span style={{background:'#dcfce7', color:'#166534', fontSize:11, padding:'2px 6px', borderRadius:10}}>✅ Verified</span> : <span style={{background:'#fef3c7', color:'#92400e', fontSize:11, padding:'2px 6px', borderRadius:10}}>⚠️ Unverified</span>}</b><div style={{fontSize:12, color:'#666'}}>{s.email} • {s.province || s.location || 'Zambia'}</div></div>
-              <button onClick={() => toggleVerify(s.id, !!s.isVerified)} style={{background: s.isVerified ? '#e5e7eb' : '#1a7a2e', color: s.isVerified ? '#111' : 'white', border:'none', padding:'10px 14px', borderRadius:10, fontWeight:700, cursor:'pointer', whiteSpace:'nowrap'}}>{s.isVerified ? '❌ Unverify' : '✅ Verify'}</button>
-            </div>
-          ))}
-          <h3 style={{margin:'16px 0 8px'}}>⚽ All Users ({allUsers.length})</h3>
-          {allUsers.map(u => (
-            <div key={u.id} style={{display:'flex', justifyContent:'space-between', fontSize:13, borderBottom:'1px solid #FDE68A', padding:'8px 0'}}><span><b>{u.fullName}</b> — {u.email}</span><span>{u.role} {u.role==='Scout' && (u.isVerified ? '✅' : '⚠️')}</span></div>
-          ))}
-        </div>
-      )}
+  <div
+    style={{
+      background: '#FFFFFF',
+      color: '#1F2937',
+      padding: 20,
+      borderRadius: 16,
+      marginBottom: 16,
+      boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+      border: '1px solid #E5E7EB',
+    }}
+  >
+    <h2
+      style={{
+        margin: '0 0 6px',
+        color: '#111827',
+        fontSize: 25,
+        fontWeight: 800,
+      }}
+    >
+      👑 Admin Dashboard
+    </h2>
 
+    <p
+      style={{
+        margin: '0 0 16px',
+        color: '#4B5563',
+        fontSize: 14,
+      }}
+    >
+      Verify scouts so talents can trust them. Unverified scouts show ⚠️ warning.
+    </p>
+
+    <div
+      style={{
+        display: 'flex',
+        gap: 10,
+        marginBottom: 16,
+      }}
+    >
+      <div
+        style={{
+          flex: 1,
+          background: '#DBEAFE',
+          color: '#1E40AF',
+          padding: 14,
+          borderRadius: 12,
+          textAlign: 'center',
+        }}
+      >
+        <b style={{ fontSize: 25, fontWeight: 800 }}>
+          {allUsers.filter(u => u.role === 'Scout').length}
+        </b>
+        <div style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>
+          Scouts
+        </div>
+      </div>
+
+      <div
+        style={{
+          flex: 1,
+          background: '#DCFCE7',
+          color: '#166534',
+          padding: 14,
+          borderRadius: 12,
+          textAlign: 'center',
+        }}
+      >
+        <b style={{ fontSize: 25, fontWeight: 800 }}>
+          {allUsers.filter(u => u.role === 'Talent').length}
+        </b>
+        <div style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>
+          Talents
+        </div>
+      </div>
+
+      <div
+        style={{
+          flex: 1,
+          background: '#FEF3C7',
+          color: '#92400E',
+          padding: 14,
+          borderRadius: 12,
+          textAlign: 'center',
+        }}
+      >
+        <b style={{ fontSize: 25, fontWeight: 800 }}>
+          {allUsers.filter(u => u.role === 'Scout' && u.isVerified).length}
+        </b>
+        <div style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>
+          Verified
+        </div>
+      </div>
+    </div>
+
+    <h3
+      style={{
+        margin: '16px 0 12px',
+        color: '#111827',
+        fontSize: 19,
+        fontWeight: 800,
+      }}
+    >
+      🔎 Scouts — Verify / Unverify
+    </h3>
+
+    {allUsers.filter(u => u.role === 'Scout').length === 0 && (
+      <p style={{ color: '#6B7280', fontSize: 13 }}>
+        No scouts yet.
+      </p>
+    )}
+
+    {allUsers.filter(u => u.role === 'Scout').map(s => (
+      <div
+        key={s.id}
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 12,
+          border: '1px solid #E5E7EB',
+          borderRadius: 12,
+          padding: 12,
+          marginBottom: 10,
+          background: '#FFFFFF',
+          boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
+        }}
+      >
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <b style={{ color: '#111827', fontSize: 14 }}>
+            {s.fullName}{' '}
+            {s.isVerified ? (
+              <span
+                style={{
+                  background: '#DCFCE7',
+                  color: '#166534',
+                  fontSize: 11,
+                  padding: '3px 7px',
+                  borderRadius: 10,
+                }}
+              >
+                ✅ Verified
+              </span>
+            ) : (
+              <span
+                style={{
+                  background: '#FEF3C7',
+                  color: '#92400E',
+                  fontSize: 11,
+                  padding: '3px 7px',
+                  borderRadius: 10,
+                }}
+              >
+                ⚠️ Unverified
+              </span>
+            )}
+          </b>
+
+          <div
+            style={{
+              fontSize: 12,
+              color: '#374151',
+              marginTop: 5,
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {s.email} • {s.province || s.location || 'Zambia'}
+          </div>
+        </div>
+
+        <button
+          onClick={() => toggleVerify(s.id, !!s.isVerified)}
+          style={{
+            background: s.isVerified ? '#E5E7EB' : '#166534',
+            color: s.isVerified ? '#111827' : '#FFFFFF',
+            border: 'none',
+            padding: '10px 14px',
+            borderRadius: 10,
+            fontWeight: 700,
+            fontSize: 12,
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            minWidth: 105,
+            flexShrink: 0,
+            textAlign: 'center',
+          }}
+        >
+          {s.isVerified ? '❌ Unverify' : '✅ Verify'}
+        </button>
+      </div>
+    ))}
+
+    <h3
+      style={{
+        margin: '20px 0 10px',
+        color: '#111827',
+        fontSize: 19,
+        fontWeight: 800,
+      }}
+    >
+      ⚽ All Users ({allUsers.length})
+    </h3>
+
+    {allUsers.map(u => (
+      <div
+        key={u.id}
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 10,
+          fontSize: 13,
+          color: '#374151',
+          borderBottom: '1px solid #E5E7EB',
+          padding: '10px 0',
+        }}
+      >
+        <span style={{ overflowWrap: 'anywhere' }}>
+          <b style={{ color: '#111827' }}>{u.fullName}</b> — {u.email}
+        </span>
+
+        <span style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>
+          {u.role} {u.role === 'Scout' && (u.isVerified ? '✅' : '⚠️')}
+        </span>
+      </div>
+    ))}
+  </div>
+)}
       <div className={`profile-card ${user.role === 'Scout' ? 'scout' : 'talent'}`}><div style={{textAlign:'center'}}><img className="avatar-img" src={getPhoto(user.id)} alt={user.fullName} /><label style={{display:'block', marginTop:8, background:'rgba(255,255,255,0.25)', padding:'6px 10px', borderRadius:20, fontSize:12, cursor:'pointer', fontWeight:700}}>📷 Change Photo<input type="file" accept="image/*" onChange={handlePhotoUpload} style={{display:'none'}} /></label></div><div className="profile-info"><h2>{user.fullName} {user.role === 'Scout' && (user.isVerified ? <span style={{background:'#dcfce7', color:'#166534', fontSize:12, padding:'2px 8px', borderRadius:10}}>✅ Verified Scout</span> : <span style={{background:'#fef3c7', color:'#92400e', fontSize:12, padding:'2px 8px', borderRadius:10}}>⚠️ Unverified</span>)}</h2><p>{user.email} • {user.location || user.province || 'Zambia'}</p><span className="badge">{user.role === 'Scout' ? `🔎 Scout • ${shortlist.length} Shortlisted` : user.role === 'Admin' ? '👑 Admin' : `⚽ ${user.position || 'Talent'} • ${user.age || ''} yrs`}</span></div></div>
 
       {user.role === 'Talent' && (
